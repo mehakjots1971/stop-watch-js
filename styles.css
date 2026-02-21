@@ -217,11 +217,19 @@ h1 span {
 .lap-item {
   display: flex;
   justify-content: space-between;
-  padding: 12px 5px;
+  padding: 12px 10px;
   font-family: var(--font-mono);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.9rem;
   animation: slideIn 0.3s ease-out forwards;
+  transition: background 0.2s ease;
+  border-radius: 8px;
+  margin-bottom: 2px;
+}
+
+.lap-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  cursor: default;
 }
 
 @keyframes slideIn {
