@@ -11,7 +11,13 @@ const lapBtn = document.getElementById("lapBtn");
 const lapsList = document.getElementById("lapsList");
 const stopwatchCard = document.querySelector(".stopwatch-card");
 
+/**
+ * Converts time in milliseconds to a formatted string (HH:MM:SS.ms)
+ * @param {number} time - Time in milliseconds
+ * @returns {string} Formatted HTML string
+ */
 function timeToString(time) {
+  // Calculate hours, minutes, seconds and milliseconds
   let diffInHrs = time / 3600000;
   let hh = Math.floor(diffInHrs);
 
@@ -24,10 +30,12 @@ function timeToString(time) {
   let diffInMs = (diffInSec - ss) * 100;
   let ms = Math.floor(diffInMs);
 
+  // Format as strings with leading zeros
   let formattedMM = mm.toString().padStart(2, "0");
   let formattedSS = ss.toString().padStart(2, "0");
   let formattedMS = ms.toString().padStart(2, "0");
 
+  // Show hours only if they are greater than 0
   if (hh > 0) {
     let formattedHH = hh.toString().padStart(2, "0");
     return `${formattedHH}:${formattedMM}:${formattedSS}<span class="ms">.${formattedMS}</span>`;
